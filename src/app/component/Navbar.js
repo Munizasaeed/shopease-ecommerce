@@ -2,17 +2,19 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useCart } from "@/context/CartContext";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "../../../firebase";
 import { FaShoppingCart, FaUserCircle, FaSignOutAlt, FaBars, FaTimes, FaHome } from 'react-icons/fa';
-
+import { FiPackage } from 'react-icons/fi';
 export default function Navbar() {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
+const { cartItems } = useCart();
+const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -70,16 +72,27 @@ export default function Navbar() {
             <FaHome className="text-xs" />
             Home
           </Link>
+           <Link
+            href="/user/product"
+            className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-gray-300 hover:text-blue-300 transition-colors px-3 py-1.5 rounded-full hover:bg-white/5"
+          >
+            <FiPackage  className="text-xs" />
+            Product
+          </Link>
         </div>
 
         {/* Right: Cart, User, Logout (desktop) */}
         <div className="hidden md:flex items-center gap-2">
-          <button className="relative p-2.5 rounded-full hover:bg-white/10 transition-colors group">
-            <FaShoppingCart className="text-lg text-gray-300 group-hover:text-blue-300 transition" />
-            <span className="absolute top-0 right-0 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold text-white">
-              0
-            </span>
-          </button>
+          <Link href="/cart" className="relative p-2.5 rounded-full hover:bg-white/10 transition-colors group inline-block">
+        <FaShoppingCart className="text-lg text-gray-300 group-hover:text-blue-300 transition" />
+        
+        {/* 5. Agar cart mein koi item ho, tabhi badge show ho */}
+        {totalItemsCount > 0 && (
+          <span className="absolute top-0 right-0 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold text-white animate-pulse">
+            {totalItemsCount}
+          </span>
+        )}
+      </Link>
 
           <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-full ml-2">
             <FaUserCircle className="text-lg text-blue-300" />

@@ -143,9 +143,9 @@ export default function ProductDetailPage() {
 
           {/* Right Side: Detailed Info */}
           <div className="flex flex-col justify-between">
-            <div>
+            
               {/* Category & Skin Type Tag */}
-              <div className="flex flex-wrap gap-2 items-center">
+              <div className="flex flex-wrap gap-2 items-center ">
                 <span className="text-xs bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full border border-blue-500/30 font-bold uppercase tracking-wider">
                   Skin Care
                 </span>
@@ -156,7 +156,7 @@ export default function ProductDetailPage() {
 
               {/* Title & Price */}
               <h1 className="text-3xl md:text-4xl font-extrabold tracking-wide mt-4">{product.title}</h1>
-              <p className="text-3xl font-black text-blue-400 mt-2">${product.price}</p>
+              <p className="text-3xl font-black italic text-blue-500 mt-2">${product.price}</p>
               
               <div className="w-full h-px bg-white/10 my-4"></div>
 
@@ -184,7 +184,7 @@ export default function ProductDetailPage() {
               {/* 🔬 Ingredients Section */}
               <div>
                 <h3 className="text-sm font-bold text-blue-300 uppercase tracking-wide">Ingredients:</h3>
-                <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                <p className="text-xs text-gray-400 mt-1 leading-relaxed tracking-wide">
                   {product.ingredients}
                 </p>
               </div>
@@ -194,7 +194,7 @@ export default function ProductDetailPage() {
         </div>
 
       </div>
-    </div>
+  
      <div className='mt-0.5'>
                <Footer />
          </div>
