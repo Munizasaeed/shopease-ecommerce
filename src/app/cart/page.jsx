@@ -2,14 +2,11 @@
 
 import { useCart } from "@/context/CartContext";
 import Link from "next/link";
-import Navbar from "../component/Navbar"; // Agar path mukhtalif ho to adjust kar lein
+import Navbar from "../component/Navbar"; 
 import Footer from "../component/Footer";
 
 export default function CartPage() {
-  const { cartItems, removeFromCart, clearCart } = useCart();
-
-const {  addToCart, decreaseQuantity} = useCart();
-
+  const { cartItems, removeFromCart, clearCart,addToCart, decreaseQuantity } = useCart();
   // 2. Phir total bill calculate karein (Sirf EK baar)
   const totalPrice = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
   return (
