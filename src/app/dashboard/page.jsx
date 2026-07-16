@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import Footer from '../component/Footer';
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-slate-950 p-4 sm:p-8 text-white">
+    <div className="min-h-screen bg-[#0e1d41] p-4 sm:p-8 text-white">
       
       {/* 1. Header Section */}
       <div className="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
@@ -120,7 +121,7 @@ export default function Dashboard() {
         </div>
 
       </div>
-
+<Footer/>
     </div>
   );
 }

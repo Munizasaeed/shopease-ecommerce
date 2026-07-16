@@ -1,20 +1,32 @@
 'use client';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from "@/context/CartContext";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "../../../firebase";
 import { FaShoppingCart, FaUserCircle, FaSignOutAlt, FaBars, FaTimes, FaHome } from 'react-icons/fa';
 import { FiPackage } from 'react-icons/fi';
+
+// 👇 Hydration Helper functions jo component ke bahar hone chahiye
+const emptySubscribe = () => () => {};
+const getSnapshot = () => true;        // Browser/Client par 'true' dega
+const getServerSnapshot = () => false;  // Server side par 'false' dega
+
 export default function Navbar() {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-const { cartItems } = useCart();
-const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+  const { cartItems } = useCart();
+  const totalItemsCount = cartItems ? cartItems.reduce((total, item) => total + item.quantity, 0) : 0;
+
+  // 🔥 Bina kisi warning aur crash ke check karega ke hum client par hain ya nahi
+  const isClient = useSyncExternalStore(emptySubscribe, getSnapshot, getServerSnapshot);
+
+  // Auth State Listener
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -27,6 +39,7 @@ const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity,
     return () => unsubscribe();
   }, []);
 
+  // Scroll Listener
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
@@ -43,13 +56,13 @@ const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity,
   };
 
   return (
-   <nav
-  className={`fixed top-0 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-350 z-50 transition-all duration-300 ${
-    scrolled
-      ? 'bg-[#0e1d41] shadow-xl py-3'
-      : 'bg-[#0e1d41] shadow-lg py-4'
-  } border border-white/10  px-5 sm:px-8 mt-3`}
->
+    <nav
+      className={`fixed top-0 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-350 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#0e1d41] shadow-xl py-3'
+          : 'bg-[#0e1d41] shadow-lg py-4'
+      } border border-white/10 px-5 sm:px-8 mt-3`}
+    >
       <div className="flex justify-between items-center">
 
         {/* Left: Brand + Home */}
@@ -72,27 +85,27 @@ const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity,
             <FaHome className="text-xs" />
             Home
           </Link>
-           <Link
+          <Link
             href="/user/product"
             className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-gray-300 hover:text-blue-300 transition-colors px-3 py-1.5 rounded-full hover:bg-white/5"
           >
-            <FiPackage  className="text-xs" />
+            <FiPackage className="text-xs" />
             Product
           </Link>
         </div>
 
-        {/* Right: Cart, User, Logout (desktop) */}
+        {/* Right: Cart, User, Logout (Desktop View) */}
         <div className="hidden md:flex items-center gap-2">
           <Link href="/cart" className="relative p-2.5 rounded-full hover:bg-white/10 transition-colors group inline-block">
-        <FaShoppingCart className="text-lg text-gray-300 group-hover:text-blue-300 transition" />
-        
-        {/* 5. Agar cart mein koi item ho, tabhi badge show ho */}
-        {totalItemsCount > 0 && (
-          <span className="absolute top-0 right-0 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold text-white animate-pulse">
-            {totalItemsCount}
-          </span>
-        )}
-      </Link>
+            <FaShoppingCart className="text-lg text-gray-300 group-hover:text-blue-300 transition" />
+            
+            {/* 🔥 Pehle check karega ke hum browser (client) par hain, phir badge dikhayega */}
+            {isClient && totalItemsCount > 0 && (
+              <span className="absolute top-0 right-0 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold text-white animate-pulse">
+                {totalItemsCount}
+              </span>
+            )}
+          </Link>
 
           <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-full ml-2">
             <FaUserCircle className="text-lg text-blue-300" />
@@ -110,14 +123,18 @@ const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity,
           </button>
         </div>
 
-        {/* Mobile: Cart + Hamburger */}
+        {/* Mobile: Cart + Hamburger Menu */}
         <div className="flex items-center gap-3 md:hidden">
-          <button className="relative p-2 rounded-full hover:bg-white/10 transition">
+          {/* 🔥 Link set kar diya taake mobile user cart page par ja sake */}
+          <Link href="/cart" className="relative p-2 rounded-full hover:bg-white/10 transition">
             <FaShoppingCart className="text-lg text-gray-300" />
-            <span className="absolute top-0 right-0 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold text-white">
-              0
-            </span>
-          </button>
+            {/* 🔥 Mobile badge ko bhi client check ke sath reactive bana diya (mismatch se bachne ke liye) */}
+            {isClient && totalItemsCount > 0 && (
+              <span className="absolute top-0 right-0 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold text-white animate-pulse">
+                {totalItemsCount}
+              </span>
+            )}
+          </Link>
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}

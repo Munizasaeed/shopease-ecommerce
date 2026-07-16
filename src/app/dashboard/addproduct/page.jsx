@@ -73,9 +73,9 @@ const [notification, setNotification] = useState({ type: '', message: '' });
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6 text-white pt-12 pb-12">
+    <div className="min-h-screen bg-[#0e1d41] flex items-center p-6 text-white pt-12 pb-12">
       {/* Container Thoda Bara Kiya Taake Inputs Sahi Adjust Hon */}
-      <div className="w-full max-w-xl bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-xl">
+      <div className="w-full max-w-7xl bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-xl">
         
         <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-3">
           <h2 className="text-xl font-bold tracking-wide">➕ Add Premium Product</h2>
@@ -156,6 +156,7 @@ const [notification, setNotification] = useState({ type: '', message: '' });
           </div>
 
           {/* How To Use */}
+           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">How To Use</label>
             <textarea 
@@ -164,8 +165,6 @@ const [notification, setNotification] = useState({ type: '', message: '' });
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-all resize-none"
             />
           </div>
-
-          {/* Ingredients */}
           <div>
             <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Ingredients</label>
             <textarea 
@@ -173,7 +172,17 @@ const [notification, setNotification] = useState({ type: '', message: '' });
               placeholder="Purified Water, Sodium Hyaluronate, Vitamin B5..." rows="2"
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-all resize-none"
             />
-          </div>
+          </div> 
+</div>
+          {/* Ingredients
+          <div>
+            <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wider">Ingredients</label>
+            <textarea 
+              value={ingredients} onChange={(e) => setIngredients(e.target.value)}
+              placeholder="Purified Water, Sodium Hyaluronate, Vitamin B5..." rows="2"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-all resize-none"
+            />
+          </div> */}
 
           {/* Submit Button */}
           <button 

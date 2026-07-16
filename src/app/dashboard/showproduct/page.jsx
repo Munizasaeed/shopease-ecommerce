@@ -8,7 +8,7 @@ import Footer from '../../component/Footer';
 // 👇 1. Firebase ke tools import kiye
 // Is line ko change karein:
 import { db } from '../../../../firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
 
 export default function HomeProductsList() {
   // 👇 2. Static array ki jagah ab data state mein se aayega
@@ -37,11 +37,26 @@ export default function HomeProductsList() {
 
     fetchFirebaseProducts();
   }, []);
+const handleDelete = async (id) => {
+  try {
+    // 1. Firebase se delete kiya (await)
+    const productRef = doc(db, 'products', id);
+    await deleteDoc(productRef);
+    
+    // 2. 🔥 Bina page load kiye screen se gayab karne ka jadu:
+    setProducts((puraneProducts) => puraneProducts.filter(item => item.id !== id));
+
+    alert("Product delete ho gaya! 🧹");
+  } catch (error) {
+    console.error("Delete karne mein error aaya:", error);
+    alert("Oops! Delete nahi ho saka.");
+  }
+};
 
   return (
     <>
   
-      <div className="pt-24 px-6 min-h-screen bg-[#0e1d41] text-white mt-3">
+      <div className="pt-10 px-6 min-h-screen bg-[#0e1d41] text-white mt-3">
           <div className="flex justify-between items-center mb-10 border-b border-white/10 pb-5">
         <div>
           <h1 className="text-3xl font-black tracking-wide">✨ Our Shop</h1>
@@ -114,7 +129,13 @@ export default function HomeProductsList() {
                     {/* Add to Cart Button */}
                    
                   </div>
-                 
+            <button 
+  onClick={() => handleDelete(item.id)}
+  className="bg-red-600 hover:bg-red-700 text-white font-bold mt-3 py-2 px-4 rounded-xl transition-all active:scale-95 text-sm"
+>
+  Delete 🗑️
+</button>
+
                 </div>
               ))
             )}
