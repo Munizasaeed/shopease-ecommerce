@@ -9,7 +9,7 @@ import Image from 'next/image';
 // 👇 1. Firebase ke tools import kiye
 // Is line ko change karein:
 import { db } from '../../../../firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, or } from 'firebase/firestore';
 
 export default function HomeProductsList() {
   // 👇 2. Static array ki jagah ab data state mein se aayega
@@ -130,3 +130,5 @@ useEffect(() => {
     </>
   );
 }
+
+

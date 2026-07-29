@@ -48,6 +48,9 @@ export default function ProductDetailsPage({ params: paramsPromise }) {
     };
 
     if (id) fetchSingleProduct();
+//     Next.js jab pehli dafa render hota hai, toh kabhi-kabhi URL se id dhoondne mein use ek microsecond lagta hai aur shuru mein id undefined (khali) hoti hai.
+
+// Yeh if (id) check karta hai ke: "Bhai, jab tak URL se sach mein product ki id mil na jaye, tab tak Firebase ko request mat bhejna." Is se hamara code fuzool database queries chalane se bach jata hai!
   }, [id]);
 
   if (loading) {
